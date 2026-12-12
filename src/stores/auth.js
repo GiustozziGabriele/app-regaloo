@@ -53,7 +53,6 @@ export const useAuthStore = defineStore('auth', {
             email,
             password,
             options: {
-                emailRedirectTo: `${import.meta.env.VITE_APP_URL}/auth/callback`,
                 data: {
                     name,
                     surname
