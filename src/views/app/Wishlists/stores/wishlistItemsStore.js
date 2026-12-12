@@ -23,7 +23,7 @@ export const useWishlistItemsStore = defineStore('items', {
 
         if(error) {
             push.error({
-                title: "Errore di caricamento dei dati ", 
+                title: "Errore di caricamento dei dati", 
                 message: error
             })
         }
@@ -37,7 +37,7 @@ export const useWishlistItemsStore = defineStore('items', {
     },
     
     async addItem(wishlist_item, wishlist_id) {
-        const res = await api.post(`/items/${wishlist_id}/create-item`, wishlist_item)
+        const res = await api.post(`/items/${wishlist_id}/create-wishlist-item`, wishlist_item)
         if(!res.data.success) {
             push.error({
                 title: res.data.error.message,
@@ -106,7 +106,7 @@ export const useWishlistItemsStore = defineStore('items', {
     },
 
     async addAvailableItems(item_ids, wishlist_id) {
-        const res = await api.post(`/items/${wishlist_id}/add-existing`, { item_ids: item_ids })
+        const res = await api.post(`/items/wishlist/${wishlist_id}/add-existing`, { item_ids: item_ids })
 
         if (!res.data.success) {
             push.error({ title: res.data.error.message })
@@ -120,5 +120,6 @@ export const useWishlistItemsStore = defineStore('items', {
         this.availableItemsNeedRefresh = true
         push.success({ title: 'Articoli aggiunti' })
     }
-  }
+  },
+  persist: true
 })
