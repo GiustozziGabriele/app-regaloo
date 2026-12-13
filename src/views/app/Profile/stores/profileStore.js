@@ -10,19 +10,24 @@ export const useProfileStore = defineStore('profile', {
 
   actions: {
     async fetchProfile() {
-        if (this.profile) return this.profile
+      if(this.profile) return this.profile
 
-        const auth = useAuthStore()
+      const auth = useAuthStore()
 
-        const { data } = await supabase
-            .from('users')
-            .select('*')
-            .eq('id', auth.userId)
-            .single
+      if(auth.user?.id) {
+        const { data, error } = await supabase
+          .from('users')
+          .select('*')
+          .eq('id', auth.user.id)
+          .single()
 
-       
+          if (error) {
+            console.error('Errore recupero profilo:', error)
+            return
+          }
+
         this.profile = data
-        return data      
+      }     
     }
   },
 

@@ -10,7 +10,7 @@
 
     const emit = defineEmits(['save', 'save-items'])
     const props = defineProps({
-        wishlistId: { type: String, required: true }
+      wishlzistId: { type: String, required: true }
     })
 
     const modal = useModalStore()
@@ -25,36 +25,36 @@
     const imageFile = ref(null)
 
     const reset = () => {
-        title.value = ''
-        url.value = ''
-        price.value = ''
-        imageFile.value = null
-        selectedItems.value = []
+      title.value = ''
+      url.value = ''
+      price.value = ''
+      imageFile.value = null
+      selectedItems.value = []
     }
 
     const catchImg = ({ file }) => {
-        imageFile.value = file
+      imageFile.value = file
     }
 
     const submit = async () => {
-        if (activeTab.value === 'create') {
-            if (!title.value) return
-            let image_url = null
-            if (imageFile.value) image_url = await uploadImage(imageFile.value, 'items')
-            emit('save', { title: title.value, url: url.value, price: Number(price.value), image_url })
+      if (activeTab.value === 'create') {
+        if (!title.value) return
+        let image_url = null
+        if (imageFile.value) image_url = await uploadImage(imageFile.value, 'items')
+        emit('save', { title: title.value, url: url.value, price: Number(price.value), image_url })
 
-        } else {
-            if (!selectedItems.value.length) return
-            emit('save-items', selectedItems.value)
-        }
-        modal.close()
-        reset()
+      } else {
+        if (!selectedItems.value.length) return
+        emit('save-items', selectedItems.value)
+      }
+      modal.close()
+      reset()
     }
 
     watch(activeTab, async(val) => {
-        if(val === 'existing') {
-            await items.fetchAvailableItems(props.wishlistId)
-        }
+      if(val === 'existing') {
+        await items.fetchAvailableItems(props.wishlistId)
+      }
     })
 </script>
 
@@ -68,6 +68,7 @@
     <div class="tabs">
       <button :class="['tab', { 'tab--active': activeTab === 'create' }]" @click="activeTab = 'create'">Nuovo</button>
       <button :class="['tab', { 'tab--active': activeTab === 'existing' }]" @click="activeTab = 'existing'">I tuoi articoli</button>
+      <!-- <button :class="['tab', { 'tab--active': activeTab === 'link' }]" @click="activeTab = 'link'">Incolla il link</button> -->
     </div>
 
     <!-- tab: nuovo -->

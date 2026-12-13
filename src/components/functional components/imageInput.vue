@@ -1,17 +1,18 @@
 <script setup>
-    import { ref, watch, defineEmits } from 'vue'
+    import { ref, watch, defineEmits, onUnmounted } from 'vue'
     import Image from '../UI components/Image.vue'
 
     const emit = defineEmits(['imageSelected'])
 
     const props = defineProps({
         size: { type: String, default: 'md' }, // sm | md | lg | xl | full
-
         initialUrl: { type: String, default: null }
     })
 
     const fileInput = ref(null)
     const previewUrl = ref(props.initialUrl)
+
+    let objectUrl = null
 
     watch(() => props.initialUrl, (val) => {
         previewUrl.value = val
@@ -25,11 +26,17 @@
         const file = e.target.files[0]
         if (!file) return
 
-        const url = URL.createObjectURL(file)
+        if (objectUrl) URL.revokeObjectURL(objectUrl)
+
+        objectUrl = URL.createObjectURL(file)
         previewUrl.value = url
 
-        emit('imageSelected', { file, url })
+        emit('imageSelected', { file, url: objectUrl })
     }
+
+    onUnmounted(() => {
+        if (objectUrl) URL.revokeObjectURL(objectUrl)
+    })
 </script>
 
 <template>

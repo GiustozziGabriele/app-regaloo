@@ -99,5 +99,57 @@
         border-top: 0.5px solid rgba(0,0,0,0.08);
     }
     .card__price { font-size: 15px; font-weight: 500; }
+
+    /* MOBILE */
+@media (max-width: 640px) {
+    .base-card {
+        border-radius: 8px;
+        min-width: 0;
+    }
+
+    .card__img {
+        aspect-ratio: 1;
+    }
+
+    .card__img img {
+        padding: 8px;
+    }
+
+    .card__badge {
+        top: 5px;
+        left: 5px;
+        font-size: 10px;
+    }
+
+    .card__actions {
+        top: 5px;
+        right: 5px;
+        gap: 3px;
+    }
+
+    .card__body {
+        padding: 8px;
+    }
+
+    .card__title {
+        font-size: 11px;
+        line-height: 1.35;
+        height: calc(1.35em * 2);
+    }
+
+    .card__meta {
+        font-size: 9px;
+        margin-top: 3px;
+    }
+
+    .card__footer {
+        padding-top: 7px;
+        margin-top: 7px;
+    }
+
+    .card__price {
+        font-size: 13px;
+    }
+}
 </style>
 

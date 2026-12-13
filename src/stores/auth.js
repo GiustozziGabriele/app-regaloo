@@ -65,7 +65,7 @@ export const useAuthStore = defineStore('auth', {
       return signUpData
     },
 
-     async resendEmail(email) {
+    async resendEmail(email) {
         const { data, error } = await supabase.auth.resend({
             type: 'signup',
             email: email,
