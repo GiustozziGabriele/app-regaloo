@@ -3,7 +3,6 @@
     import { useProfileStore } from './stores/profileStore';
 
     const profileStore = useProfileStore()
-    const profile = {}
 
 
     onMounted(async() => {
@@ -12,5 +11,5 @@
 </script>
 
 <template>
-    {{ profileStore.profile }}
+    <h5>{{ profileStore.profile.name }} {{ profileStore.profile.surname }} - {{ profileStore.profile.email }}</h5>
 </template>

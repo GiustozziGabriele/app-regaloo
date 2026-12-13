@@ -11,7 +11,6 @@
 
 <template>
     <div class="wishlist-card">
-
         <div class="wishlist-card__img">
             <Image :src="wishlist.image_url" size="full" />
         </div>

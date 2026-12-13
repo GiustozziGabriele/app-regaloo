@@ -1,6 +1,6 @@
 <script setup>
     import { useRoute, useRouter } from 'vue-router'
-    import { watch, computed, ref } from 'vue';
+    import { watch, computed, ref, onUnmounted } from 'vue';
     import { useWishlistsStore } from '../stores/wishlistsStore';
     import { useWishlistItemsStore } from '../stores/wishlistItemsStore';
     import { useModalStore } from '@/stores/modalStore';
@@ -9,9 +9,6 @@
     import AddItemModal from '../componentes/AddItemModal.vue';
     import EditItemModal from '../componentes/EditItemModal.vue';
     import Dropdown from '@/components/UI components/Dropdown.vue';
-
-
-
 
     const route = useRoute()
     const router = useRouter()
@@ -51,12 +48,21 @@
     }
 
     const share = async() => await shareWishlist(id.value, wishlist.value.title)
+    const back = async() => router.back()
+
+    onUnmounted(() => {
+        items.availableItemsNeedRefresh = true
+    })
 </script>
 
 <template>
     <div v-if="wishlist">
         <!-- header -->
         <div class="d-flex align-items-center justify-content-between mb-3">
+            <button class="icon-btn" title="Indietroo" @click="back">
+                <i class="fi fi-br-angle-left"></i>
+            </button>
+            
             <h4 style="font-size: 16px; font-weight: 500; margin: 0;">{{ wishlist.title }}</h4>
 
             <div class="d-flex gap-2">
@@ -83,7 +89,7 @@
         </div>
 
         <!-- toolbar -->
-        <div class="d-flex align-items-center justify-content-between mb-3">
+        <div class="toolbar d-flex align-items-center justify-content-between mb-3">
             <button class="btn-action" @click="modal.open('addItem')">
                 + Aggiungi articolo
             </button>
@@ -114,3 +120,18 @@
         <EditItemModal @save="updateItem" />
     </div>
 </template>
+
+<style scoped>
+    @media (max-width: 640px) {
+        .toolbar {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 12px;
+        }
+
+        .toolbar .btn-action,
+        .toolbar .search-input {
+            width: 100%;
+        }
+    }
+</style>
