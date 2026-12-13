@@ -5,8 +5,12 @@ import { supabase } from '@/lib/supabase'
 
 export const useProfileStore = defineStore('profile', {
   state: () => ({
-    profile: {}
+    profile: null
   }),
+
+  getters: {
+    hasProfile: (state) => !!state.profile
+  },
 
   actions: {
     async fetchProfile() {
@@ -14,20 +18,22 @@ export const useProfileStore = defineStore('profile', {
 
       const auth = useAuthStore()
 
-      if(auth.user?.id) {
-        const { data, error } = await supabase
-          .from('users')
-          .select('*')
-          .eq('id', auth.user.id)
-          .single()
+      if (!auth.user?.id) return null
 
-          if (error) {
-            console.error('Errore recupero profilo:', error)
-            return
-          }
+      const { data, error } = await supabase
+        .from('users')
+        .select('*')
+        .eq('id', auth.user.id)
+        .single()
 
-        this.profile = data
-      }     
+        if (error) {
+          console.error('Errore recupero profilo:', error)
+          return
+        }
+
+      this.profile = data
+
+      return this.profile
     }
   },
 

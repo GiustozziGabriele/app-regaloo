@@ -11,5 +11,5 @@
 </script>
 
 <template>
-    <h5>{{ profileStore.profile.name }} {{ profileStore.profile.surname }} - {{ profileStore.profile.email }}</h5>
+    <h5 v-if="profileStore.profile">{{ profileStore.profile.name }} {{ profileStore.profile.surname }} - {{ profileStore.profile.email }}</h5>
 </template>

@@ -3,6 +3,7 @@ import { useWishlistsStore } from '@/views/app/Wishlists/stores/wishlistsStore'
 import { useWishlistItemsStore } from '@/views/app/Wishlists/stores/wishlistItemsStore'
 import { supabase } from '@/lib/supabase'
 import { useEventsStore } from '@/views/app/Events/stores/eventsStore'
+import { useProfileStore } from '@/views/app/Profile/stores/profileStore'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -88,6 +89,7 @@ export const useAuthStore = defineStore('auth', {
         useWishlistsStore().$reset()
         useWishlistItemsStore().$reset()
         useEventsStore().$reset()
+        useProfileStore().$reset()
         this.$reset()
     },
 
