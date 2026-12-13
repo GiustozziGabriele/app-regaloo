@@ -10,7 +10,7 @@
 
     const emit = defineEmits(['save', 'save-items'])
     const props = defineProps({
-      wishlzistId: { type: String, required: true }
+      wishlistId: { type: String, required: true }
     })
 
     const modal = useModalStore()
@@ -51,11 +51,13 @@
       reset()
     }
 
-    watch(activeTab, async(val) => {
-      if(val === 'existing') {
-        await items.fetchAvailableItems(props.wishlistId)
-      }
-    })
+    watch([activeTab, () => props.wishlistId], async ([tab, wishlistId]) => {
+        if (tab === 'existing' && wishlistId) {
+          await items.fetchAvailableItems(wishlistId)
+        }
+      },
+      { immediate: true }
+    )
 </script>
 
 <template>
